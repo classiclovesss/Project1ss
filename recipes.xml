@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<recipes>
+
+    <recipe>
+        <name>Chicken Adobo</name>
+        <image>adobo.jpg</image>
+        <ingredients>
+            <item>2lbs Chicken</item>
+            <item>Soy Sauce</item>
+            <item>Vinegar</item>
+            <item>Garlic</item>
+        </ingredients>
+        <steps>
+            <step>Marinate chicken.</step>
+            <step>Heat oil.</step>
+            <step>Cook chicken.</step>
+            <step>Add sauce and simmer.</step>
+        </steps>
+    </recipe>
+
+    <recipe>
+        <name>Pork Caldereta</name>
+        <image>kalde.jpg</image>
+        <ingredients>
+            <item>Pork</item>
+            <item>Tomato Sauce</item>
+            <item>Liver Spread</item>
+        </ingredients>
+        <steps>
+            <step>Saute garlic and onion.</step>
+            <step>Add pork.</step>
+            <step>Add sauce and simmer.</step>
+        </steps>
+    </recipe>
+
+</recipes>

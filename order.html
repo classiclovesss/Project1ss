@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orders</title>
+    <link rel="stylesheet" href="order.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Heavens Kitchen</h1>
+
+        <form id="orderForm">
+            <label>Customer Name:</label>
+            <input type="text" id="customer" required>
+
+            <label>Select Dish:</label>
+            <select id="dish">
+                <option value="Adobo">Adobo - ₱150</option>
+                <option value="Sinigang">Sinigang - ₱180</option>
+                <option value="Kare-Kare">Kare-Kare - ₱200</option>
+                <option value="Lechon">Lechon - ₱300</option>
+            </select>
+
+            <label>Quantity:</label>
+            <input type="number" id="quantity" min="1" value="1">
+
+            <button type="button" onclick="placeOrder()">Place Order</button>
+        </form>
+
+        <h2>Current Order Summary</h2>
+        <div id="summary"></div>
+
+        <h2>Receipt History</h2>
+        <div id="receiptList"></div>
+    </div>
+
+<script src="order.js"></script>
+
+</body>
+</html>

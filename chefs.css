@@ -1,0 +1,28 @@
+body {
+    font-family: sans-serif;
+}
+
+.main-title {
+    text-align: center;
+    color: crimson;
+    margin-top: 80px;
+}
+
+.chef-container {
+    width: 70%;
+    margin: 50px auto;
+    padding-bottom: 100px;
+}
+
+.chef-card {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.chef-card pre {
+    font-size: 18px;
+    white-space: pre-wrap;
+    color: #333;
+}

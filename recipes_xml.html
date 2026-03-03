@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Recipes XML Version</title>
+<link rel="stylesheet" href="recipe.css">
+</head>
+<body background="pea.jpg">
+
+<h1 class="main-title">Recipes</h1>
+
+<div class="recipes-container" id="xmlContainer"></div>
+
+<script type="text/xml" id="xmlData">
+<recipes>
+    <recipe>
+        <name>Chicken Adobo</name>
+        <image>adobo.jpg</image>
+        <ingredients>
+            <item>2lbs Chicken</item>
+            <item>Soy Sauce</item>
+            <item>Vinegar</item>
+            <item>Garlic</item>
+        </ingredients>
+        <steps>
+            <step>Marinate chicken.</step>
+            <step>Heat oil.</step>
+            <step>Cook chicken.</step>
+            <step>Add sauce and simmer.</step>
+        </steps>
+    </recipe>
+
+    <recipe>
+        <name>Pork Caldereta</name>
+        <image>kalde.jpg</image>
+        <ingredients>
+            <item>Pork</item>
+            <item>Tomato Sauce</item>
+            <item>Liver Spread</item>
+        </ingredients>
+        <steps>
+            <step>Saute garlic and onion.</step>
+            <step>Add pork.</step>
+            <step>Add sauce and simmer.</step>
+        </steps>
+    </recipe>
+</recipes>
+</script>
+
+<script>
+window.onload = function() {
+
+    var xmlText = document.getElementById("xmlData").textContent;
+    var parser = new DOMParser();
+    var xmlDoc = parser.parseFromString(xmlText, "text/xml");
+
+    var recipes = xmlDoc.getElementsByTagName("recipe");
+    var container = document.getElementById("xmlContainer");
+
+    for (var i = 0; i < recipes.length; i++) {
+
+        var name = recipes[i].getElementsByTagName("name")[0].textContent;
+        var image = recipes[i].getElementsByTagName("image")[0].textContent;
+
+        var ingredients = recipes[i].getElementsByTagName("item");
+        var steps = recipes[i].getElementsByTagName("step");
+
+        var ingredientList = "";
+        for (var j = 0; j < ingredients.length; j++) {
+            ingredientList += "<li>" + ingredients[j].textContent + "</li>";
+        }
+
+        var stepList = "";
+        for (var k = 0; k < steps.length; k++) {
+            stepList += "<li>Step " + (k+1) + ": " + steps[k].textContent + "</li>";
+        }
+
+        var card = document.createElement("div");
+        card.className = "recipe-card";
+
+        card.innerHTML =
+            "<h2>" + name + "</h2>" +
+            "<img src='" + image + "' width='100%'>" +
+            "<h3>Ingredients</h3>" +
+            "<ul>" + ingredientList + "</ul>" +
+            "<h3>Instructions</h3>" +
+            "<ol>" + stepList + "</ol>";
+
+        container.appendChild(card);
+    }
+};
+</script>
+
+</body>
+</html>
